@@ -8,7 +8,6 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { routing } from "@/i18n/routing";
 import { BRAND_NAME } from "@/lib/config";
 import { getImage } from "@/lib/media";
-import { isPreviewUnlocked } from "@/lib/preview";
 import { getHomePage } from "@/services/home/home.service";
 
 /*
@@ -52,14 +51,6 @@ export default async function RootLayout({
 
   const logo = getImage(home.hero.media, BRAND_NAME);
 
-  /*
-   * While the "under construction" curtain is up (`churro-loop-web-71v`) the
-   * chrome is not rendered: its navigation only points at sections of the
-   * landing, which nobody can reach yet. Deleting this flag — and the check in
-   * `page.tsx` — is what opens the site.
-   */
-  const unlocked = await isPreviewUnlocked();
-
   return (
     <html
       lang={locale}
@@ -67,11 +58,9 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          {unlocked && logo && <SiteHeader logo={logo} />}
+          {logo && <SiteHeader logo={logo} />}
           <main className="flex-1">{children}</main>
-          {unlocked && (
-            <SiteFooter logo={home.contact.logo} stackedLogo={home.hero.media} />
-          )}
+          <SiteFooter logo={home.contact.logo} stackedLogo={home.hero.media} />
         </NextIntlClientProvider>
         <Analytics />
       </body>
